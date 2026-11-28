@@ -15,7 +15,7 @@ const bigShoulders = Big_Shoulders({
 
 const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
-  weight: ["400", "700"], // più pesi: un array
+  weight: ["400", "700"],
   variable: "--font-atkinson",
 });
 
