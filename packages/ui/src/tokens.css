@@ -1,0 +1,36 @@
+@theme {
+  --color-*: initial;
+
+  --color-paper: #f5f3ee; /* Carta (paper) | Page bg */
+  --color-surface: #fbfaf7; /* Carta chiara (light paper) | Baloons, comics or other superificial elements*/
+  --color-ink: #1b1a1f; /* inchiostro (ink) | Text and borders */
+  --color-ink-soft: #4a4d55; /* secondary text */
+  --color-line: #e2e1dc; /* soft line */
+  --color-accent: #f3d35b; /* canarino | description, actions, selection */
+  --color-data-1: #9c8fbc; /* glicine | data */
+  --color-data-2: #93708c; /* malva | data */
+  --color-fill-cool: #cdc2dc; /* lavanda | comic bg */
+  --color-fill-warm: #f6edb8; /* limone | comic bg */
+
+  --text-*: initial;
+  --text-sm: 0.875rem; /* notes, small descriptions */
+  --text-sm--line-height: 1.4;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem; /* highlighted text */
+  --text-lg--line-height: 1.4;
+  --text-title: 2.5rem; /* chapter titles */
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.01em;
+  --text-display: 5.5rem; /* display titles */
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.02em;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+@theme inline {
+  --font-sans: var(--font-atkinson);
+  --font-display: var(--font-bigshoulders);
+}

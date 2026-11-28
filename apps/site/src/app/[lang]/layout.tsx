@@ -1,20 +1,22 @@
 import { notFound } from "next/navigation";
 import { hasLocale, Locales } from "./dictionaries";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Big_Shoulders, Atkinson_Hyperlegible } from "next/font/google";
 import "./globals.css";
 
 export async function generateStaticParams() {
   return Locales.map((lang) => ({ lang }));
 }
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bigShoulders = Big_Shoulders({
   subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-bigshoulders",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-atkinson",
 });
 
 export default async function RootLayout({
@@ -29,7 +31,7 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bigShoulders.variable} ${atkinson.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

@@ -32,7 +32,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <p className="text-sm font-bold uppercase">
           {dict.cover.firstIssue} - {dict.cover.comingSoon}
         </p>
-        <h1 className="text-6xl font-black">
+        <h1 className="text-display font-display font-black">
           {dict.cover.firstName} {dict.cover.lastName}
         </h1>
         <p className="mt-4 text-lg">{dict.metadata.description}</p>

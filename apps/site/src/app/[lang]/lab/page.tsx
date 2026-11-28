@@ -1,0 +1,51 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Laboratory",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
+const colors = [
+  { name: "paper", role: "bg", className: "bg-paper" },
+  { name: "surface", role: "surface", className: "bg-surface" },
+  { name: "ink", role: "text", className: "bg-ink" },
+  { name: "ink-soft", role: "secondary-text", className: "bg-ink-soft" },
+  { name: "line", role: "line", className: "bg-line" },
+  { name: "accent", role: "actions", className: "bg-accent" },
+  { name: "data-1", role: "data", className: "bg-data-1" },
+  { name: "data-2", role: "data", className: "bg-data-2" },
+  { name: "fill-cool", role: "comic bg", className: "bg-fill-cool" },
+  { name: "fill-warm", role: "comic bg", className: "bg-fill-warm" },
+];
+
+export default function Lab() {
+  return (
+    <main className="p-8">
+      <h1 className="font-display text-display font-black">Laboratory</h1>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        {colors.map((c) => (
+          <li key={c.name} className="border-3 border-ink bg-surface">
+            <div className={`h-16 ${c.className}`} />
+            <p className="p-2 text-sm">{c.name}</p>
+            <p className="p-2 text-sm">{c.role}</p>
+          </li>
+        ))}
+      </ul>
+      <section className="mt-8">
+        <h2 className="font-display text-title">Misure</h2>
+        <p className="text-sm">text-sm: la vignetta parla piano</p>
+        <p className="text-base">text-base: il testo normale della pagina</p>
+        <p className="text-lg">text-lg: il testo largo della pagina</p>
+        <p className="text-title">
+          text-title: il testo dei titoli della pagina
+        </p>
+        <p className="text-display font-display">
+          text-display: il testo di contenuto della pagina
+        </p>
+      </section>
+    </main>
+  );
+}
