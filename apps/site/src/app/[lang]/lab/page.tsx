@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Laboratorio",
+  title: "Laboratory",
   robots: {
     index: false,
     follow: true,
@@ -34,7 +34,6 @@ export default function Lab() {
           </li>
         ))}
       </ul>
-      {/* TODO: un p per ciascuna delle 5 misure*/}
       <section className="mt-8">
         <h2 className="font-display text-title">Misure</h2>
         <p className="text-sm">text-sm: la vignetta parla piano</p>
