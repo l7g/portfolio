@@ -34,3 +34,11 @@
   --font-sans: var(--font-atkinson);
   --font-display: var(--font-bigshoulders);
 }
+
+@utility halftone {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.7px);
+  background-size: 6px 6px;
+  opacity: 0.5;
+}
+
+@source "./components";
