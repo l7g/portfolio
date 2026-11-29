@@ -1,3 +1,4 @@
+import { Balloon, Caption, Panel } from "@portfolio/ui";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -45,6 +46,21 @@ export default function Lab() {
         <p className="text-display font-display">
           text-display: il testo di contenuto della pagina
         </p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="font-display text-title">Componenti</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Panel bg="cool">
+            <Caption position="top-right">Cool cartoon</Caption>
+            <div className="pt-10 pb-6">
+              <Balloon who="me">Boh</Balloon>
+            </div>
+          </Panel>
+          <Panel bg="warm">
+            <Caption position="bottom-left">Warm cartoon</Caption>
+          </Panel>
+        </div>
       </section>
     </main>
   );
