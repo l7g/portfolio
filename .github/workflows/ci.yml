@@ -18,4 +18,5 @@ jobs:
       - run: pnpm install --frozen-lockfile #install the lockfile
       - run: pnpm lint # three checks
       - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm build
