@@ -1,4 +1,6 @@
-import { Balloon, Caption, Panel } from "@portfolio/ui";
+import { Balloon, Caption, Panel, ScorePanels } from "@portfolio/ui";
+import { CalmToggle } from "@/components/calm-toggle";
+
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -61,6 +63,18 @@ export default function Lab() {
             <Caption position="bottom-left">Warm cartoon</Caption>
           </Panel>
         </div>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="font-display text-title">Voto</h2>
+        <CalmToggle label="Basso stimolo" />
+        <ScorePanels
+          sections={[
+            { label: "Gameplay", points: 20, max: 25 },
+            { label: "Narrativa", points: null, max: 15 },
+            { label: "Audio", points: 8, max: 10 },
+          ]}
+        />
       </section>
     </main>
   );
