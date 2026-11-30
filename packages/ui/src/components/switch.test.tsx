@@ -15,6 +15,6 @@ describe("Switch", () => {
     const sw = screen.getByRole("switch", { name: "Basso stimolo" });
     fireEvent.click(sw);
     expect(sw).toBeChecked();
-    expect(sw).toHaveBeenCalledWith(true);
+    expect(onChange).toHaveBeenCalledWith(true);
   });
 });

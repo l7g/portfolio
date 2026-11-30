@@ -28,6 +28,13 @@
 
   --radius-*: initial;
   --shadow-*: initial;
+
+  --animate-fill: fill 700ms ease-out;
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
 }
 
 @theme inline {
@@ -39,6 +46,24 @@
   background-image: radial-gradient(currentColor 1.2px, transparent 1.7px);
   background-size: 6px 6px;
   opacity: 0.5;
+}
+
+@layer base {
+  [data-calm] *,
+  [data-calm] *::before,
+  [data-calm] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }
 
 @source "./components";
