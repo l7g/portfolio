@@ -13,7 +13,9 @@ type Props = {
 
 export function Panel({ children, bg = "paper" }: Props) {
   return (
-    <figure className={`overflow-hidden border-3 border-ink p-6 ${bgs[bg]}`}>
+    <figure
+      className={`relative overflow-hidden border-3 border-ink p-6 ${bgs[bg]}`}
+    >
       {children}
     </figure>
   );
