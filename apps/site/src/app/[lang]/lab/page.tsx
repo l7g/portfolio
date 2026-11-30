@@ -1,4 +1,4 @@
-import { Balloon, Caption, Panel, ScorePanels } from "@portfolio/ui";
+import { Balloon, Button, Caption, Panel, ScorePanels } from "@portfolio/ui";
 import { CalmToggle } from "@/components/calm-toggle";
 
 import { Metadata } from "next";
@@ -62,6 +62,14 @@ export default function Lab() {
           <Panel bg="warm">
             <Caption position="bottom-left">Warm cartoon</Caption>
           </Panel>
+        </div>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="font-display text-title">Pulsanti</h2>
+        <div className="mt-4 flex gap-4">
+          <Button variant="primary">Leggi il numero</Button>
+          <Button>Il CV</Button>
         </div>
       </section>
 
