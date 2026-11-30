@@ -1,0 +1,22 @@
+import { chapterSlugs, hasChapter, loadChapter } from "@/content/chaperts";
+import { hasLocale } from "../../dictionaries";
+import { notFound } from "next/navigation";
+
+export async function generateStaticParams() {
+  return chapterSlugs.map((slug) => ({ slug }));
+}
+
+export default async function ChapterPage({
+  params,
+}: PageProps<"/[lang]/chapters/[slug]">) {
+  const { lang, slug } = await params;
+  if (!hasLocale(lang) || !hasChapter(slug)) {
+    notFound();
+  }
+  const Chapter = await loadChapter(slug, lang);
+  return (
+    <main className="mx-auto max-w-5xl space-y-12 p-8">
+      <Chapter />
+    </main>
+  );
+}
