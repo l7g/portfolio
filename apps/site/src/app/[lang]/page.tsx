@@ -31,7 +31,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const latestReview: string | null = null;
 
   return (
-    <main className="flex min-h-dvh flex-col items-center gap-3 overflow-clip px-4 py-3">
+    <main className="flex min-h-dvh flex-col items-center gap-3 px-4 py-3">
       <div className="flex w-full max-w-150 justify-end">
         <CalmToggle label={text.calm} />
       </div>

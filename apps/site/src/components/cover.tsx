@@ -67,8 +67,9 @@ export function Cover({ lang, text, latestReview }: Props) {
         </div>
         <div className="absolute top-1/2 left-4">
           <Stamp delay="third">
-            <Link href={`/${lang}/cv`} className={`underline ${focus}`}></Link>
-            {text.cvLink}
+            <Link href={`/${lang}/cv`} className={`underline ${focus}`}>
+              {text.cvLink}
+            </Link>
           </Stamp>
         </div>
         <div className="absolute bottom-6 left-4">
@@ -77,7 +78,7 @@ export function Cover({ lang, text, latestReview }: Props) {
           </Stamp>
         </div>
       </div>
-      <footer className="border-t-3 border-ink py-2 pr-44 pl-4 font-bold">
+      <footer className="border-t-3 border-ink py-2 pl-4 font-bold">
         {text.location} | {text.price}
       </footer>
     </div>
