@@ -1,4 +1,4 @@
-import { chapterSlugs, hasChapter, loadChapter } from "@/content/chaperts";
+import { chapterSlugs, hasChapter, loadChapter } from "@/content/chapters";
 import { hasLocale } from "../../dictionaries";
 import { notFound } from "next/navigation";
 

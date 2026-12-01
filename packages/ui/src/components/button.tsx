@@ -12,7 +12,7 @@ type Props = ButtonProps & {
 };
 
 const focusClasses =
-  "data-focus-visible:outline-3 data-focus-visible:outline-offset-2 dara-focus-visible:outline-ink";
+  "data-focus-visible:outline-3 data-focus-visible:outline-offset-2 data-focus-visible:outline-ink";
 
 const pressed = "data-pressed:translate-y-0.5";
 

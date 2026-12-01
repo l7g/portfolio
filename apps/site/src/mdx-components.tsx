@@ -10,10 +10,21 @@ const components = {
   h1: ({ children }) => (
     <h1 className="mb-6 font-display text-display">{children}</h1>
   ),
+  h2: ({ children }) => (
+    <h2 className="mt-10 border-b-3 border-ink font-display text-title">
+      {children}
+    </h2>
+  ),
+  ul: ({ children }) => (
+    <ul className="list-disc space-y-2 pl-6">{children}</ul>
+  ),
+  a: ({ children, href }) => (
+    <a href={href} className="font-bold underline">
+      {children}
+    </a>
+  ),
 } satisfies MDXComponents;
 
 export function useMDXComponents(): MDXComponents {
   return components;
 }
-
-export const dynamicaParams = false;
