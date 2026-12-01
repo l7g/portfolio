@@ -5,3 +5,5 @@ export { Halftone } from "./components/halftone";
 export { Button } from "./components/button";
 export { Switch } from "./components/switch";
 export { ScorePanels } from "./components/score-panels";
+export { ComicPage } from "./components/comic-page";
+export { layouts, type LayoutName } from "./layouts";
