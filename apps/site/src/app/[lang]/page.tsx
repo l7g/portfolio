@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { hasLocale, loadDictionary } from "./dictionaries";
-import Link from "next/link";
 import { Metadata } from "next";
+import { Cover } from "@/components/cover";
 
 export async function generateMetadata({
   params,
@@ -25,24 +25,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   }
 
   const dict = await loadDictionary(lang);
+  const text = dict.cover;
+  // Giorno 17: arriverà dal database (l'ultima recensione pubblicata).
+  const latestReview: string | null = null;
 
   return (
-    <main className="min-h-screen grid place-items-center p-8">
-      <div className="max-w-xl">
-        <p className="text-sm font-bold uppercase">
-          {dict.cover.firstIssue} - {dict.cover.comingSoon}
-        </p>
-        <h1 className="text-display font-display font-black">
-          {dict.cover.firstName} {dict.cover.lastName}
-        </h1>
-        <p className="mt-4 text-lg">{dict.metadata.description}</p>
-        <Link
-          href={lang === "en" ? "/it" : "/en"}
-          hrefLang={lang === "en" ? "it" : "en"}
-          className="mt-8 inline-block text-lg font-bold"
-        >
-          {lang === "en" ? "Italiano" : "English"}
-        </Link>
+    <main className="flex min-h-dvh flex-col items-center gap-3 overflow-clip px-4 py-3">
+      <div className="relative aspect-2/3 h-[calc(100dvh-5rem)] min-h-144 max-w-full">
+        <Cover lang={lang} latestReview={latestReview} text={text} />
       </div>
     </main>
   );

@@ -13,6 +13,21 @@
     "aboutMeTitle": "The Truth About the Protagonist",
     "location": "Cagliari, Italy",
     "comingSoon": "Coming Soon",
-    "firstIssue": "First Issue"
+    "firstIssue": "First Issue",
+    "issueMonth": "Dec 2026",
+    "firstClient": "My first client!",
+    "price": "Free!",
+    "open": "Open the number",
+    "close": "Close",
+    "cvLink": "See QuickVitae",
+    "editionLabel": "Edition",
+    "calm": "Low-Stimulus Mode",
+    "chapterLabel": "Chapter",
+    "chapterTitle": "The Origins",
+    "chapterText": "Before this website, I did two bootcamps, one traineeship, and tons of unfinished projects. If you're reading this, well this is not one of them!",
+    "continue": "Continue"
+  },
+  "cv": {
+    "title": "QuickVitae"
   }
 }

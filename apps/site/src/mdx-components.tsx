@@ -15,5 +15,3 @@ const components = {
 export function useMDXComponents(): MDXComponents {
   return components;
 }
-
-export const dynamicaParams = false;
