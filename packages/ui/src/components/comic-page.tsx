@@ -20,7 +20,12 @@ export function ComicPage({ layout, children }: Props) {
         const slot = slots[i] ?? { cols: 6 };
         const rows = slot?.rows === 2 ? "md:row-span-2" : "";
         return (
-          <div key={i} className={`grid ${colSpans[slot.cols]} ${rows}`}></div>
+          <div
+            key={i}
+            className={`grid scroll-rise ${colSpans[slot.cols]} ${rows}`}
+          >
+            {child}
+          </div>
         );
       })}
     </section>

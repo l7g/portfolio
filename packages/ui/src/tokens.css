@@ -78,4 +78,34 @@
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+}
+
+@utility scroll-rise {
+  @supports (animation-timeline: view()) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@keyframes recede {
+  to {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+}
+
+@utility scroll-recede {
+  @supports (animation-timeline: view()) {
+    animation: recede linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+
 @source "./components";
