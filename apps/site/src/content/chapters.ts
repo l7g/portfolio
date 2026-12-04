@@ -2,6 +2,10 @@ import "server-only";
 import type { Locale } from "@/app/[lang]/dictionaries";
 
 const chapters = {
+  origini: {
+    it: () => import("./chapters/it/origini.mdx"),
+    en: () => import("./chapters/en/origini.mdx"),
+  },
   prova: {
     it: () => import("./chapters/it/prova.mdx"),
     en: () => import("./chapters/en/prova.mdx"),

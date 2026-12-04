@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ComicPage } from "./comic-page";
 
@@ -34,5 +34,18 @@ describe("ComicPage", () => {
         <p>due</p>
       </ComicPage>,
     );
+    const cells = container.querySelectorAll("section > div");
+    expect(cells[1]).toHaveClass("md:col-span-6");
+  });
+
+  it("dentro ogni cella c'è la sua vignetta", () => {
+    render(
+      <ComicPage layout="C">
+        <p>uno</p>
+        <p>due</p>
+        <p>tre</p>
+      </ComicPage>,
+    );
+    expect(screen.getByText("due")).toBeInTheDocument();
   });
 });

@@ -15,6 +15,9 @@ const components = {
       {children}
     </h2>
   ),
+  h3: ({ children }) => (
+    <h3 className="font-display text-title font-black uppercase">{children}</h3>
+  ),
   ul: ({ children }) => (
     <ul className="list-disc space-y-2 pl-6">{children}</ul>
   ),
