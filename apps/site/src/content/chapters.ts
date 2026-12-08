@@ -2,13 +2,17 @@ import "server-only";
 import type { Locale } from "@/app/[lang]/dictionaries";
 
 const chapters = {
+  origini: {
+    it: () => import("./chapters/it/origini.mdx"),
+    en: () => import("./chapters/en/origini.mdx"),
+  },
   "primo-cliente": {
     it: () => import("./chapters/it/primo-cliente.mdx"),
     en: () => import("./chapters/en/primo-cliente.mdx"),
   },
-  origini: {
-    it: () => import("./chapters/it/origini.mdx"),
-    en: () => import("./chapters/en/origini.mdx"),
+  "numero-in-corso": {
+    it: () => import("./chapters/it/numero-in-corso.mdx"),
+    en: () => import("./chapters/en/numero-in-corso.mdx"),
   },
   prova: {
     it: () => import("./chapters/it/prova.mdx"),

@@ -2,6 +2,8 @@ import { chapterSlugs, hasChapter, loadChapter } from "@/content/chapters";
 import { hasLocale } from "../../dictionaries";
 import { notFound } from "next/navigation";
 
+export const instant = false;
+
 export async function generateStaticParams() {
   return chapterSlugs.map((slug) => ({ slug }));
 }

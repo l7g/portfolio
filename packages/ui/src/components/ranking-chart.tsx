@@ -22,7 +22,7 @@ export function RankingChart({ items, locale }: Props) {
           <div aria-hidden="true" className="h-4 border-2 border-ink">
             <div
               className="h-full bg-data-1 transition-[width] duration-500"
-              style={{ width: `${item.value}` }}
+              style={{ width: `${item.value}%` }}
             />
           </div>
           <span className="text-sm tabular-nums">
