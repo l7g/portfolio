@@ -28,10 +28,16 @@ export function Cover({ lang, text, latestReview }: Props) {
           <p className="pr-24 text-sm font-bold">
             {text.jobPosition} · {text.edition}
           </p>
-          <h1 className="font-display text-title font-black uppercase md:text-display">
+          {/* <h1 className="font-display text-title font-black uppercase md:text-display">
             {text.firstName}
             <br />
             {text.lastName}
+          </h1> */}
+          {/* Nome da cambiare */}
+          <h1 className="font-display text-title font-black uppercase md:text-display">
+            Mario
+            <br />
+            Rossi
           </h1>
         </div>
         <nav

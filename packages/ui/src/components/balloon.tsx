@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 const characters = {
   me: "Laurent Gagné",
+  first_client: "Spazio Mesu",
 } as const;
 
 type Props = {
