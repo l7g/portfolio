@@ -8,3 +8,6 @@ export { ScorePanels } from "./components/score-panels";
 export { Stamp } from "./components/stamp";
 export { ComicPage } from "./components/comic-page";
 export { layouts, type LayoutName } from "./layouts";
+export { RankingChart } from "./components/ranking-chart";
+export { topN, type Item } from "./ranking";
+export { ChoiceGroup } from "./components/choice-group";

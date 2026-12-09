@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 const characters = {
   me: "Laurent Gagné",
+  first_client: "Spazio Mesu",
 } as const;
 
 type Props = {
@@ -12,10 +13,10 @@ type Props = {
 export function Balloon({ children, who }: Props) {
   return (
     <div className="relative inline-block">
-      <p className="border-3 border-ink bg-surface px-10 py-6 text-center rounded-[50%]">
+      <div className="border-3 border-ink bg-surface px-10 py-6 text-center rounded-[50%]">
         <span className="sr-only">{characters[who]}: </span>
         {children}
-      </p>
+      </div>
       <svg
         aria-hidden="true"
         viewBox="0 0 24 20"
