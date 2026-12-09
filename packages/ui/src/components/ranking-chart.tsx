@@ -14,6 +14,8 @@ export function RankingChart({ items, locale }: Props) {
   return (
     <ol className="space-y-2">
       {items.map((item, index) => (
+        // key = posizione, non nome: le righe restano ferme e la larghezza scorre.
+        // con key={item.label} React sposta i <li> nel DOM e la transizione non parte.
         <li
           key={index}
           className="grid grid-cols-[7rem_1fr_4rem] items-center gap-3"

@@ -19,7 +19,7 @@ describe("ChoiceGroup", () => {
     );
     expect(screen.getByRole("radio", { name: "Film" })).toBeChecked();
   });
-  it("cliccando un'altra scena, chiama onChange con il suo id", () => {
+  it("cliccando un'altra opzione, chiama onChange con il suo id", () => {
     const onChange = vi.fn();
     render(
       <ChoiceGroup
