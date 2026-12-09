@@ -13,10 +13,10 @@ export function RankingChart({ items, locale }: Props) {
   });
   return (
     <ol className="space-y-2">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li
-          key={item.label}
-          className="grid grid-cols-[7rem_1fr_auto] items-center gap-3"
+          key={index}
+          className="grid grid-cols-[7rem_1fr_4rem] items-center gap-3"
         >
           <span className="text-sm font-bold">{item.label}</span>
           <div aria-hidden="true" className="h-4 border-2 border-ink">
@@ -25,7 +25,7 @@ export function RankingChart({ items, locale }: Props) {
               style={{ width: `${item.value}%` }}
             />
           </div>
-          <span className="text-sm tabular-nums">
+          <span className="text-right text-sm tabular-nums">
             {percent.format(item.value)}
           </span>
         </li>
