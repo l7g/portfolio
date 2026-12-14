@@ -39,7 +39,9 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader lang={lang} text={dict.site} />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1" id="content">
+          {children}
+        </div>
         <SiteFooter lang={lang} text={dict.site} />
       </body>
     </html>

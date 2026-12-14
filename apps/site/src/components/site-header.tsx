@@ -12,6 +12,12 @@ type Props = {
 export function SiteHeader({ lang, text }: Props) {
   return (
     <header className="border-b-3 border-ink bg-surface">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:block focus:bg-accent focus:p-3 focus:font-bold"
+      >
+        {text.skip}
+      </a>
       <div className="mx-auto flex max-w-310 flex-wrap items-center justify-between gap-4 px-6 py-5">
         <Link href={`/${lang}`} className="font-display text-title font-black">
           {text.name}

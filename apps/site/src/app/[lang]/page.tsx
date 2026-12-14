@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import { hasLocale, loadDictionary } from "./dictionaries";
 import { Metadata } from "next";
-import { Cover } from "@/components/cover";
-import { CalmToggle } from "@/components/calm-toggle";
-import { loadChapter } from "@/content/chapters";
+import Link from "next/link";
+import { pieces } from "@/content/pieces";
 
 export async function generateMetadata({
   params,
@@ -25,25 +24,49 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) {
     notFound();
   }
-
-  const dict = await loadDictionary(lang);
-  const text = dict.cover;
-  // last review will come from the db
-  const latestReview: string | null = null;
-
-  const Origins = await loadChapter("origini", lang);
+  const text = (await loadDictionary(lang)).site;
+  const [first, ...others] = pieces;
 
   return (
-    <main className="flex min-h-dvh flex-col items-center gap-3 px-4 py-3">
-      <div className="flex w-full max-w-150 justify-end">
-        <CalmToggle label={text.calm} />
-      </div>
-      <div className="relative aspect-2/3 h-[calc(100dvh-5rem)] min-h-144 max-w-full scroll-recede">
-        <Cover lang={lang} latestReview={latestReview} text={text} />
-      </div>
-      <article className="w-full max-w-5xl space-y-12 py-16">
-        <Origins />
-      </article>
+    <main className="mx-auto max-w-310 space-y-14 px-6 py-10">
+      <p className="text-sm text-ink-soft">{text.placeholder}</p>
+
+      {first && (
+        <article className="border-3 border-ink bg-surface p-8">
+          <p className="text-sm font-bold">{text.sections[first.section]}</p>
+          <h1 className="font-display text-display font-black">
+            {first.title[lang]}
+          </h1>
+          <p className="text-lg">{first.summary[lang]}</p>
+          <Link
+            href={`/$`}
+            className="mt-4 inline-block border-3 border-ink bg-accent px-4 py-3 font-bold"
+          >
+            {text.read}
+          </Link>
+        </article>
+      )}
+
+      <section className="space-y-5">
+        <h2 className="border-b-3 border-ink font-display text-title font-black">
+          {text.latest}
+        </h2>
+        <ul className="grid gap-6 sm:grid-cols-2">
+          {others.map((p) => (
+            <li key={p.slug}>
+              <Link
+                href={` /${lang}/${p.section}/${p.slug}`}
+                className="block border-3 border-ink bg-surface p-5"
+              >
+                <h3 className="font-display text-lg font-bold">
+                  {p.title[lang]}
+                </h3>
+                <p className="text-ink-soft">{p.summary[lang]}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
