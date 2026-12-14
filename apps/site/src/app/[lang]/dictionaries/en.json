@@ -27,5 +27,22 @@
   },
   "cv": {
     "title": "QuickVitae"
+  },
+  "site": {
+    "name": "Chillenzo",
+    "home": "Home",
+    "sections": {
+      "investigations": "Investigations",
+      "reviews": "Reviews",
+      "projects": "Projects"
+    },
+    "about": "About me",
+    "navLabel": "Sections",
+    "langLabel": "Language",
+    "calm": "Low stimulus",
+    "skip": "Skip to content",
+    "placeholder": "Sample content: titles and text are placeholders.",
+    "latest": "Latest pieces",
+    "footer": "A project by  Laurent Gagné"
   }
 }

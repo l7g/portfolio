@@ -27,5 +27,22 @@
   },
   "cv": {
     "title": "CV in una pagina"
+  },
+  "site": {
+    "name": "Chillenzo",
+    "home": "Home",
+    "sections": {
+      "investigations": "Inchieste",
+      "reviews": "Recensioni",
+      "projects": "Progetti"
+    },
+    "about": "Chi sono",
+    "navLabel": "Sezioni",
+    "langLabel": "Lingua",
+    "calm": "Basso stimolo",
+    "skip": "Vai al contenuto",
+    "placeholder": "Contenuti di esempio: titoli e testi sono segnaposto.",
+    "latest": "Ultimi pezzi",
+    "footer": "Un progetto di Laurent Gagné"
   }
 }
