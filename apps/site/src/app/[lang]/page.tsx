@@ -39,7 +39,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </h1>
           <p className="text-lg">{first.summary[lang]}</p>
           <Link
-            href={`/$`}
+            href={`/${lang}/${first.section}/${first.slug}`}
             className="mt-4 inline-block border-3 border-ink bg-accent px-4 py-3 font-bold"
           >
             {text.read}
@@ -55,7 +55,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           {others.map((p) => (
             <li key={p.slug}>
               <Link
-                href={` /${lang}/${p.section}/${p.slug}`}
+                href={`/${lang}/${p.section}/${p.slug}`}
                 className="block border-3 border-ink bg-surface p-5"
               >
                 <h3 className="font-display text-lg font-bold">

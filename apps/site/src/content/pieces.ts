@@ -5,14 +5,14 @@ import { Locale } from "@/app/[lang]/dictionaries";
 type Piece = {
   slug: string;
   section: SectionSlug;
-  date: string; // "2027-01-02": anno-mese-giorno, si formatta da solo
+  date: string; // "2027-01-02": anno-mese-giorno, si ordina da solo
   title: Record<Locale, string>;
   summary: Record<Locale, string>;
 };
 
 export const pieces: Piece[] = [
   {
-    slug: "notizia-virale",
+    slug: "viral-story",
     section: "investigations",
     date: "2027-01-02",
     title: {
@@ -20,12 +20,12 @@ export const pieces: Piece[] = [
       en: "A viral story, checked against the data",
     },
     summary: {
-      it: "Cosa dice il comuinicato e cosa dicono i numeri.",
-      en: "What the press release says, and what the number say.",
+      it: "Cosa dice il comunicato e cosa dicono i numeri.",
+      en: "What the press release says, and what the number says.",
     },
   },
   {
-    slug: "primo-verdetto",
+    slug: "first-verdict",
     section: "reviews",
     date: "2026-12-29",
     title: {
@@ -38,7 +38,7 @@ export const pieces: Piece[] = [
     },
   },
   {
-    slug: "redazione",
+    slug: "newsroom",
     section: "projects",
     date: "2026-12-20",
     title: {

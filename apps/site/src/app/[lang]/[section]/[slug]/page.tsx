@@ -24,7 +24,7 @@ export default async function PiecePage({
       <nav aria-label="breadcrumb" className="text-sm">
         <ol className="flex gap-2">
           <li>
-            <Link href={` /${lang}`} className="underline">
+            <Link href={`/${lang}`} className="underline">
               {text.home}
             </Link>
           </li>

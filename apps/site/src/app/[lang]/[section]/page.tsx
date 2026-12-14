@@ -30,7 +30,7 @@ export default async function SectionPage({
           <li key={p.slug}>
             <Link
               href={`/${lang}/${section}/${p.slug}`}
-              className="block border-spacing-3 border-ink bg-surface p-5"
+              className="block border-3 border-ink bg-surface p-5"
             >
               <h2 className="font-display text-lg font-bold">
                 {p.title[lang]}
