@@ -2,12 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale, loadDictionary } from "../../dictionaries";
 import { hasSection } from "@/content/sections";
-import { findPiece, pieces } from "@/content/pieces";
+import { getPiece, getPieces } from "@/content/pieces";
 
 export const instant = false;
 
 export async function generateStaticParams() {
-  return pieces.map((p) => ({ section: p.section, slug: p.slug }));
+  const pieces = await getPieces("it");
+  return pieces.map((p) => ({ section: p.meta.section, slug: p.slug }));
 }
 
 export default async function PiecePage({
@@ -15,7 +16,7 @@ export default async function PiecePage({
 }: PageProps<"/[lang]/[section]/[slug]">) {
   const { lang, section, slug } = await params;
   if (!hasLocale(lang) || !hasSection(section)) notFound();
-  const piece = findPiece(section, slug);
+  const piece = await getPiece(section, slug, lang);
   if (!piece) notFound();
   const text = (await loadDictionary(lang)).site;
 
@@ -36,10 +37,8 @@ export default async function PiecePage({
           </li>
         </ol>
       </nav>
-      <h1 className="font-display text-title font-black">
-        {piece.title[lang]}
-      </h1>
-      <p className="text-lg">{piece.summary[lang]}</p>
+      <h1 className="font-display text-title font-black">{piece.meta.title}</h1>
+      <p className="text-lg">{piece.meta.summary}</p>
       <p className="text-sm text-ink-soft">{text.placeholder}</p>
     </main>
   );

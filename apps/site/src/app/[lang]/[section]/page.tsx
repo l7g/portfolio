@@ -1,7 +1,7 @@
 import { hasSection, sectionSlugs } from "@/content/sections";
 import { hasLocale, loadDictionary } from "../dictionaries";
 import { notFound } from "next/navigation";
-import { piecesBySection } from "@/content/pieces";
+import { getSectionPieces } from "@/content/pieces";
 import Link from "next/link";
 
 export const instant = false;
@@ -17,7 +17,7 @@ export default async function SectionPage({
   if (!hasLocale(lang) || !hasSection(section)) notFound();
 
   const text = (await loadDictionary(lang)).site;
-  const list = piecesBySection(section);
+  const list = await getSectionPieces(section, lang);
 
   return (
     <main className="mx-auto max-w-310 space-y-8 px-6 py-10">
@@ -32,10 +32,8 @@ export default async function SectionPage({
               href={`/${lang}/${section}/${p.slug}`}
               className="block border-3 border-ink bg-surface p-5"
             >
-              <h2 className="font-display text-lg font-bold">
-                {p.title[lang]}
-              </h2>
-              <p className="text-ink-soft">{p.summary[lang]}</p>
+              <h2 className="font-display text-lg font-bold">{p.meta.title}</h2>
+              <p className="text-ink-soft">{p.meta.subtitle}</p>
             </Link>
           </li>
         ))}
