@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      "*.mdx": {
+        condition: { query: "?raw" },
+        type: "raw",
+      },
     },
   },
 };

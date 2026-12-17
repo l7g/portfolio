@@ -7,6 +7,10 @@ const files = import.meta.glob<{ default: MDXContent; meta: unknown }>(
   "./pieces/*/*.mdx",
 );
 
+const texts = import.meta.glob<{ default: string }>("./pieces/*/*.mdx", {
+  query: "?raw",
+});
+
 export type PieceMeta = {
   section: SectionSlug;
   date: string; // "AAAA-mm-DD"
@@ -30,19 +34,27 @@ function checkMeta(meta: unknown, file: string): PieceMeta {
 export type Piece = {
   slug: string;
   meta: PieceMeta;
+  minutes: number;
   Body: MDXContent;
 };
 
 const slugOf = (path: string) => path.split("/")[2]!;
+
+export function readingMinutes(text: string) {
+  const words = text.trim().split(" ").length;
+  return Math.max(1, Math.round(words / 200));
+}
 
 export async function getPieces(lang: Locale): Promise<Piece[]> {
   const paths = Object.keys(files).filter((p) => p.endsWith(`/${lang}.mdx`));
   const pieces = await Promise.all(
     paths.map(async (path) => {
       const file = await files[path]!();
+      const raw = await texts[path]!();
       return {
         slug: slugOf(path),
         meta: checkMeta(file.meta, path),
+        minutes: readingMinutes(raw.default),
         Body: file.default,
       };
     }),
