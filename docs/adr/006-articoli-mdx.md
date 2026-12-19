@@ -1,6 +1,6 @@
 # 006. Articoli MDX
 
-- Data: AAAA-MM-GG
+- Data: 2026-12-19
 - Stato: accettata
 
 ## Contesto

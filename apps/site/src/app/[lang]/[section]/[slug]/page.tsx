@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!piece) notFound();
   return {
     title: piece.meta.title,
-    description: piece.meta.title,
+    description: piece.meta.summary,
     alternates: {
       languages: {
         it: `/it/${section}/${slug}`,
@@ -39,7 +39,7 @@ export default async function PiecePage({
   const piece = await getPiece(section, slug, lang);
   if (!piece) notFound();
   const text = (await loadDictionary(lang)).site;
-  const { meta, Body } = piece;
+  const { meta, Body, minutes } = piece;
 
   const date = new Intl.DateTimeFormat(lang, {
     dateStyle: "long",
@@ -66,6 +66,8 @@ export default async function PiecePage({
       <p className="text-sm text-ink-soft">
         {text.sections[section]} &middot;{" "}
         <time dateTime={meta.date}>{date}</time>
+        &middot;
+        {minutes} {text.minutes}
       </p>
       <h1 className="font-display text-title font-black">{meta.title}</h1>
       <p className="text-lg text-ink-soft">{meta.subtitle}</p>

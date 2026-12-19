@@ -112,12 +112,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             {text.twitchTitle}
           </h2>
           <p className="text-lg">{text.twitchText}</p>
-          <Link
+          <a
             href={text.twitchUrl}
             className="inline-block border-3 border-accent bg-accent px-4 py-3 font-bold text-ink"
           >
             {text.twitchCta}
-          </Link>
+          </a>
         </div>
       </section>
     </main>

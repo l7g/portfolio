@@ -79,4 +79,7 @@ export const getPiece = async (
   section: SectionSlug,
   slug: string,
   lang: Locale,
-) => (await getPieces(lang)).find((p) => p.meta.section === section);
+) =>
+  (await getPieces(lang)).find(
+    (p) => p.meta.section === section && p.slug === slug,
+  );
