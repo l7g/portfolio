@@ -1,59 +1,85 @@
 import "server-only";
-import { SectionSlug } from "./sections";
+import { hasSection, SectionSlug } from "./sections";
 import { Locale } from "@/app/[lang]/dictionaries";
+import type { MDXContent } from "mdx/types";
 
-type Piece = {
-  slug: string;
+const files = import.meta.glob<{ default: MDXContent; meta: unknown }>(
+  "./pieces/*/*.mdx",
+);
+
+const texts = import.meta.glob<{ default: string }>("./pieces/*/*.mdx", {
+  query: "?raw",
+});
+
+type Link = { label: string; href: string };
+
+export type PieceMeta = {
   section: SectionSlug;
-  date: string; // "2027-01-02": anno-mese-giorno, si ordina da solo
-  title: Record<Locale, string>;
-  summary: Record<Locale, string>;
+  date: string; // "AAAA-mm-DD"
+  title: string;
+  subtitle: string;
+  summary: string;
+  sources?: Link[];
+  method?: Link[];
 };
 
-export const pieces: Piece[] = [
-  {
-    slug: "viral-story",
-    section: "investigations",
-    date: "2027-01-02",
-    title: {
-      it: "Una notizia virale, verificata sui dati",
-      en: "A viral story, checked against the data",
-    },
-    summary: {
-      it: "Cosa dice il comunicato e cosa dicono i numeri.",
-      en: "What the press release says, and what the number says.",
-    },
-  },
-  {
-    slug: "first-verdict",
-    section: "reviews",
-    date: "2026-12-29",
-    title: {
-      it: "20 giorni di Cities Skylines: 2",
-      en: "20 days of Cities Skylines: 2",
-    },
-    summary: {
-      it: "Un grande titolo, testato per 469 ore.",
-      en: "A promising title, tested for 469 hours.",
-    },
-  },
-  {
-    slug: "newsroom",
-    section: "projects",
-    date: "2026-12-20",
-    title: {
-      it: "Come lavora la nostra Redazione?",
-      en: "What is our work ethic here at NAME?",
-    },
-    summary: {
-      it: "Fonti, dataset e metodo aperti a tutti.",
-      en: "Sources, datasets, and methods open to everyone.",
-    },
-  },
-];
+function checkMeta(meta: unknown, file: string): PieceMeta {
+  const m = meta as Partial<Record<keyof PieceMeta, unknown>> | undefined;
+  if (!m) throw new Error(`${file}: manca "export const meta"`);
+  if (typeof m.section !== "string" || !hasSection(m.section))
+    throw new Error(`${file}: "section" non è una sezione valida`);
+  for (const key of ["date", "title", "subtitle", "summary"] as const) {
+    if (typeof m[key] !== "string" || m[key] === "")
+      throw new Error(`${file}: manca "${key}"`);
+  }
+  for (const key of ["sources", "method"] as const) {
+    if (m[key] !== undefined && !Array.isArray(m[key]))
+      throw new Error(`${file}: "${key}" deve essere una lista`);
+  }
+  return m as PieceMeta;
+}
 
-export const piecesBySection = (section: SectionSlug) =>
-  pieces.filter((p) => p.section === section);
+export type Piece = {
+  slug: string;
+  meta: PieceMeta;
+  minutes: number;
+  Body: MDXContent;
+};
 
-export const findPiece = (section: SectionSlug, slug: string) =>
-  pieces.find((p) => p.section === section && p.slug === slug);
+const slugOf = (path: string) => path.split("/")[2]!;
+
+export function readingMinutes(text: string) {
+  const words = text.trim().split(" ").length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+export async function getPieces(lang: Locale): Promise<Piece[]> {
+  const paths = Object.keys(files).filter((p) => p.endsWith(`/${lang}.mdx`));
+  const pieces = await Promise.all(
+    paths.map(async (path) => {
+      const file = await files[path]!();
+      const raw = await texts[path]!();
+      return {
+        slug: slugOf(path),
+        meta: checkMeta(file.meta, path),
+        minutes: readingMinutes(raw.default),
+        Body: file.default,
+      };
+    }),
+  );
+  return pieces.sort((a, b) => b.meta.date.localeCompare(a.meta.date));
+}
+
+// I pezzi di una sezione, in ordine cronologico discendente.
+export const getSectionPieces = async (section: SectionSlug, lang: Locale) =>
+  (await getPieces(lang)).filter((p) => p.meta.section === section);
+
+// Un pezzo: deve esistere E stare in quella sezione
+export const getPiece = async (
+  section: SectionSlug,
+  slug: string,
+  lang: Locale,
+) =>
+  (await getPieces(lang)).find(
+    (p) => p.meta.section === section && p.slug === slug,
+  );

@@ -44,6 +44,18 @@
     "skip": "Vai al contenuto",
     "placeholder": "Contenuti di esempio: titoli e testi sono segnaposto.",
     "latest": "Ultimi pezzi",
-    "footer": "Un progetto di Laurent Gagné"
+    "footer": "Un progetto di Laurent Gagné",
+    "minutes": "min",
+    "inShort": "In breve",
+    "sources": "Fonti, dati e metodo",
+    "redo": "Rifai l'analisi:",
+    "dataMethod": "Dati e metodo",
+    "weeklyReview": "Recensione della settimana",
+    "readReview": "Leggi la recensione",
+    "twitchTag": "In diretta su Twitch",
+    "twitchTitle": "Le inchieste nascono in live",
+    "twitchText": "Guardaci con i tuoi occhi e interagisci con noi mentre lavoriamo ai prossimi pezzi.",
+    "twitchCta": "Segui il canale",
+    "twitchUrl": "https://www.twitch.tv/..."
   }
 }
