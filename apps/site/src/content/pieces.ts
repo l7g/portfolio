@@ -11,12 +11,16 @@ const texts = import.meta.glob<{ default: string }>("./pieces/*/*.mdx", {
   query: "?raw",
 });
 
+type Link = { label: string; href: string };
+
 export type PieceMeta = {
   section: SectionSlug;
   date: string; // "AAAA-mm-DD"
   title: string;
   subtitle: string;
   summary: string;
+  sources?: Link[];
+  method?: Link[];
 };
 
 function checkMeta(meta: unknown, file: string): PieceMeta {
@@ -27,6 +31,10 @@ function checkMeta(meta: unknown, file: string): PieceMeta {
   for (const key of ["date", "title", "subtitle", "summary"] as const) {
     if (typeof m[key] !== "string" || m[key] === "")
       throw new Error(`${file}: manca "${key}"`);
+  }
+  for (const key of ["sources", "method"] as const) {
+    if (m[key] !== undefined && !Array.isArray(m[key]))
+      throw new Error(`${file}: "${key}" deve essere una lista`);
   }
   return m as PieceMeta;
 }

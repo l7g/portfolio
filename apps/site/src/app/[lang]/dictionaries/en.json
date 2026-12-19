@@ -44,6 +44,11 @@
     "skip": "Skip to content",
     "placeholder": "Sample content: titles and text are placeholders.",
     "latest": "Latest pieces",
-    "footer": "A project by Laurent Gagné"
+    "footer": "A project by Laurent Gagné",
+    "minutes": "min",
+    "inShort": "In short",
+    "sources": "Sourrces, data and method",
+    "redo": "Redo the analysis:",
+    "dataMethod": "Data and method"
   }
 }

@@ -1,0 +1,26 @@
+import { RankingChart } from "@portfolio/ui";
+
+export const meta = {
+  section: "projects",
+  date: "2026-12-18",
+  title: "L'equilibrio tra il tempo libero e le milestones",
+  subtitle: "Ogni milestone richiede impegno e tempo, ma quanto?",
+  summary:
+    "In Chillenzo, valutiamo la qualità del lavoro non solo sul tempo speso sul lavoro. Infatti, riteniamo essenziale il tempo libero, per permettere a coloro che credono davvero nel progetto di interiorizzare il concetto e poter aggiungere la loro unicità e personalità al progetto.",
+};
+
+Il giornalismo d'inchiesta, secondo Chillenzo, deve essere libero in tutti i suoi fronti. In questo aspetto, un sito di divulgazione che si basa sul giornalismo d'inchiesta come il nostro deve permettere ai suoi collaboratori di intraprendere le indagini che ritengono più affini a loro e dedicare le forze e competenze a loro disposizione. Siamo certi che in questo il nostro tempo libero verrà utilizzato per ampliare le nostre competenze. Il miglioramento continuo della qualità del progetto è una conseguenza di questa filosofia.
+
+Permettere al nostro [piccolo team](about) di potersi dedicare liberamente alla sfera di progetti offerti ci assicura un giornalismo d'inchiesta indipendente.
+La rigorosità e la trasparenza dei nostri metodi ci permette invece di assolvere gli altri compiti essenziali del giornalismo.
+
+A dimostrazione di ciò, ci teniamo a raccogliere e condividere i dati del tempo dedicato ai nostri progetti.
+
+<figure className="space-y-3">
+    <figcaption className="font-bold">Il tempo dedicato ai progetti è solo metà del lavoro. Quanti giorni sono stati dedicati a ogni fase del propgetto?</figcaption>
+    <RankingChart locale="it" items={[
+      {label: "Fumetto (MDX, copertina, scroll, capitoli)", value: 37.5},
+      {label: "Basi (workspace, cli, i18n)", value: 21.4},
+      {label: "Design system e componenti", value: 21.4},
+      {label: "Testata (studio t1 e t2)", value: 21.4},
+    ]}>

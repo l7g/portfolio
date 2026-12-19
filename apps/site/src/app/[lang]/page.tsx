@@ -42,10 +42,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <p className="text-lg">{first.meta.summary}</p>
           <Link
             href={`/${lang}/${first.meta.section}/${first.slug}`}
-            className="mt-4 inline-block border-3 border-ink bg-accent px-4 py-3 font-bold"
+            className="inline-block border-3 border-ink bg-accent px-4 py-3 font-bold"
           >
             {text.read}
           </Link>
+          {first.meta.method && (
+            <Link
+              href={`/${lang}/${first.meta.section}/${first.slug}#sources`}
+              className="underline"
+            >
+              {text.dataMethod}
+            </Link>
+          )}
         </article>
       )}
 

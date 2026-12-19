@@ -44,6 +44,11 @@
     "skip": "Vai al contenuto",
     "placeholder": "Contenuti di esempio: titoli e testi sono segnaposto.",
     "latest": "Ultimi pezzi",
-    "footer": "Un progetto di Laurent Gagné"
+    "footer": "Un progetto di Laurent Gagné",
+    "minutes": "min",
+    "inShort": "In breve",
+    "sources": "Fonti, dati e metodo",
+    "redo": "Rifai l'analisi:",
+    "dataMethod": "Dati e metodo"
   }
 }
