@@ -1,0 +1,24 @@
+export const meta = {
+  section: "projects", // investigations | reviews | projects
+  date: "AAAA-MM-GG",
+  title: "TODO: cosa scrivere qui",
+  subtitle: "TODO",
+  summary: "TODO",
+};
+
+**Paragrafi corti**: un'idea per paragrafo
+Il primo paragrafo...
+
+## **Sottotitoli**: `##` che dicono il punto, non un'introduzione
+
+- **Grafici**: in `<figure>` uno sotto l'altro
+- **Fonti**: in fondo tutte assieme, mai nel mezzo del teso
+
+<figure className="space-y-3">
+    <figcaption className="font-bold">Il titolo del grafocp</figcaption>
+    <RankingChart locale="it" items={[
+      {label: "Fumetto (MDX, copertina, scroll, capitoli)", value: 37.5},
+      {label: "Basi (workspace, cli, i18n)", value: 21.4},
+      {label: "Design system e componenti", value: 21.4},
+      {label: "Testata (studio t1 e t2)", value: 21.4},
+    ]}>

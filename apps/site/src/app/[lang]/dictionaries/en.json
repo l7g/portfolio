@@ -49,6 +49,13 @@
     "inShort": "In short",
     "sources": "Sourrces, data and method",
     "redo": "Redo the analysis:",
-    "dataMethod": "Data and method"
+    "dataMethod": "Data and method",
+    "weeklyReview": "Review of the week",
+    "readReview": "Read the review",
+    "twitchTag": "Live on Twitch",
+    "twitchTitle": "Where investigations take shape",
+    "twitchText": "Witness to our work and interact with us while we write our next piece.",
+    "twitchCta": "Follow the channel",
+    "twitchUrl": "https://www.twitch.tv/..."
   }
 }

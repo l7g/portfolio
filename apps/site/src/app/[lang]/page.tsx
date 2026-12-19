@@ -25,7 +25,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     notFound();
   }
   const text = (await loadDictionary(lang)).site;
-  const [first, ...others] = await getPieces(lang);
+  const all = await getPieces(lang);
+  const [first, ...others] = all;
+
+  // Get last review
+  const review = all.find((r) => r.meta.section === "reviews");
+  // Get all latest, but last review
+  const latest = others.filter((r) => r.slug !== review?.slug);
 
   return (
     <main className="mx-auto max-w-310 space-y-14 px-6 py-10">
@@ -62,7 +68,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           {text.latest}
         </h2>
         <ul className="grid gap-6 sm:grid-cols-2">
-          {others.map((p) => (
+          {latest.map((p) => (
             <li key={p.slug}>
               <Link
                 href={`/${lang}/${p.meta.section}/${p.slug}`}
@@ -76,6 +82,43 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="flex flex-wrap gap-6">
+        {review && (
+          <div className="flex-[2_1_30rem] space-y-4 border-3 border-ink bg-fill-warm p-8">
+            <h2 className="font-display text-title font-black">
+              {text.weeklyReview}
+            </h2>
+            <p className="text-lg">
+              <strong>{review.meta.title}</strong>
+              <br />
+              {review.meta.subtitle}
+            </p>
+            <Link
+              href={`/${lang}/reviews/${review.slug}`}
+              className="inline-block border-3 bg-surface px-4 py-3 font-bold"
+            >
+              {text.readReview}
+            </Link>
+          </div>
+        )}
+
+        <div className="flex-[1_1_26rem] space-y-4 border-3 border-ink bg-ink text-surface p-8">
+          <p className="inline-block bg-accent px-2 text-ink font-bold">
+            {text.twitchTag}
+          </p>
+          <h2 className="font-display text-title font-black">
+            {text.twitchTitle}
+          </h2>
+          <p className="text-lg">{text.twitchText}</p>
+          <Link
+            href={text.twitchUrl}
+            className="inline-block border-3 border-accent bg-accent px-4 py-3 font-bold text-ink"
+          >
+            {text.twitchCta}
+          </Link>
+        </div>
       </section>
     </main>
   );

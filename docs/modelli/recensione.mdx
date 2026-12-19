@@ -1,0 +1,31 @@
+import { ScorePanels } from "@portfolio/ui";
+
+export const meta = {
+  section: "reviews", // investigations | reviews | projects
+  date: "AAAA-MM-GG",
+  title: "TODO: cosa scrivere qui",
+  subtitle: "TODO",
+  summary: "TODO",
+};
+
+**Paragrafi corti**: un'idea per paragrafo
+Il primo paragrafo...
+
+## **Sottotitoli**: `##` che dicono il punto, non un'introduzione
+
+- **Grafici**: in `<figure>` uno sotto l'altro
+- **Fonti**: in fondo tutte assieme, mai nel mezzo del teso
+
+## Da dove viene il voto
+
+<ScorePanels
+  sections={[
+    { label: "Gameplay", points: 0, max: 25 },
+    { label: "Narrativa e mondo", points: null, max: 15 },
+    { label: "Direzione artistica", points: null, max: 15 },
+    { label: "Audio", points: null, max: 10 },
+    { label: "Longevità e rigiocabilità", points: null, max: 15 },
+    { label: "Tecnica", points: null, max: 10 },
+    { label: "Accessibilità", points: null, max: 10 },
+  ]}
+/>

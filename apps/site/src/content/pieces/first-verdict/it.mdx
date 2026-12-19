@@ -1,15 +1,30 @@
+import { ScorePanels } from "@portfolio/ui";
+
 export const meta = {
   section: "reviews",
   date: "2027-01-01",
-  title: "L'antagonismo tra viralità e verità",
-  subtitle:
-    "Un'analisi su notizie virali e quanta fedeltà alla verità portavano.",
+  title: "Cities Skylines 2: tra colossi e fiocchi di neve",
+  subtitle: "Testato per 470 ore, utilizzando fino a 500 mod. Ci ha stupito.",
   summary:
-    "Ogni giorno ci vengono sottoposte notizie che diventano virali. Spesso, però, le notizie che finiscono virali non godono di un'accuratezza tale da rendere onore al giornalismo...",
+    "Cities: Skylines 2 è un gioco molto ambizioso, con un inizio altrettanto disastroso. Colossal Order, la casa di sviluppo originale del progetto, aveva promesso un gioco degno di essere il successore...",
 };
 
-Testo segnaposto dell'inchiesta
+Testo segnaposto della recensione
 
 ## Un sottotitolo che dice il punto
 
 Un secondo paragrafo segnaposto
+
+## Da dove viene il voto
+
+<ScorePanels
+  sections={[
+    { label: "Gameplay", points: 18, max: 25 },
+    { label: "Narrativa e mondo", points: null, max: 15 },
+    { label: "Direzione artistica", points: 12, max: 15 },
+    { label: "Audio", points: 8, max: 10 },
+    { label: "Longevità e rigiocabilità", points: 15, max: 15 },
+    { label: "Tecnica", points: 6, max: 10 },
+    { label: "Accessibilità", points: 4, max: 10 },
+  ]}
+/>
