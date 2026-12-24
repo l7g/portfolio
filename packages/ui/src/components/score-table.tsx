@@ -18,7 +18,7 @@ export function ScoreTable({ sections }: Props) {
               <div
                 className="h-full origin-left animate-fill bg-data-1"
                 style={{
-                  width: `${s.points === null ? 0 : (s.points / s.max) * 100}%`,
+                  width: `${(s.points / s.max) * 100}%`,
                 }}
               />
             )}

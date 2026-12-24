@@ -134,7 +134,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         )}
 
         <div className="flex-[1_1_26rem] flex flex-col gap-4 border-3 border-ink bg-ink text-surface p-8">
-          <p className="inline-block bg-accent px-2 text-ink font-bold mt-auto self-start">
+          <p className="inline-block bg-accent px-2 text-ink font-bold self-start">
             {text.twitchTag}
           </p>
           <h2 className="font-display text-title font-black">

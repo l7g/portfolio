@@ -1,4 +1,10 @@
 import { RankingChart } from "@portfolio/ui";
+export const phases = [
+  { label: "Fumetto (MDX, copertina, scroll, capitoli)", value: 35.7 },
+  { label: "Basi (workspace, cli, i18n)", value: 21.4 },
+  { label: "Design system e componenti", value: 21.4 },
+  { label: "Testata (studio t1 e t2)", value: 21.4 },
+];
 
 export function Cover() {
   return (
@@ -8,18 +14,7 @@ export function Cover() {
           Il tempo dedicato ai progetti è solo metà del lavoro. Quanti giorni
           sono stati dedicati a ogni fase del progetto?
         </figcaption>
-        <RankingChart
-          locale="it"
-          items={[
-            {
-              label: "Fumetto (MDX, copertina, scroll, capitoli)",
-              value: 35.7,
-            },
-            { label: "Basi (workspace, cli, i18n)", value: 21.4 },
-            { label: "Design system e componenti", value: 21.4 },
-            { label: "Testata (studio t1 e t2)", value: 21.4 },
-          ]}
-        />
+        <RankingChart locale="it" items={phases} />
       </figure>
     </>
   );
@@ -51,15 +46,7 @@ A dimostrazione di ciò, ci teniamo a raccogliere e condividere i dati del tempo
       Giorni di lavoro per fase, in percentuale su 14 giorni.
     </span>
   </figcaption>
-  <RankingChart
-    locale="it"
-    items={[
-      { label: "Fumetto (MDX, copertina, scroll, capitoli)", value: 35.7 },
-      { label: "Basi (workspace, cli, i18n)", value: 21.4 },
-      { label: "Design system e componenti", value: 21.4 },
-      { label: "Testata (studio t1 e t2)", value: 21.4 },
-    ]}
-  />
+  <RankingChart locale="it" items={phases} />
   <div className="text-sm text-ink-soft">
     Fonte: diario del progetto, 24 novembre - 17 dicembre 2026
   </div>

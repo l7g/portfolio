@@ -1,5 +1,12 @@
 import { RankingChart } from "@portfolio/ui";
 
+export const phases = [
+  { label: "Comic (MDX, cover, scroll, chapters)", value: 35.7 },
+  { label: "Bases (workspace, cli, i18n)", value: 21.4 },
+  { label: "Design system and components", value: 21.4 },
+  { label: "Newspaper (study t1 and t2)", value: 21.4 },
+];
+
 export function Cover() {
   return (
     <>
@@ -8,15 +15,7 @@ export function Cover() {
           Working actively on projects is only half the job. How many days are
           spent on each milestone of the project?
         </figcaption>
-        <RankingChart
-          locale="en"
-          items={[
-            { label: "Comic (MDX, cover, scroll, chapters)", value: 35.7 },
-            { label: "Bases (workspace, cli, i18n)", value: 21.4 },
-            { label: "Design system and components", value: 21.4 },
-            { label: "Newspaper (study t1 and t2)", value: 21.4 },
-          ]}
-        />
+        <RankingChart locale="en" items={phases} />
       </figure>
     </>
   );
@@ -47,15 +46,7 @@ As evidence of this, we commit to gather and share the time we dedicate to our p
       Working days per phase, as a share of 14 days.
     </span>
   </figcaption>
-  <RankingChart
-    locale="en"
-    items={[
-      { label: "Comic (MDX, cover, scroll, chapters)", value: 35.7 },
-      { label: "Bases (workspace, cli, i18n)", value: 21.4 },
-      { label: "Design system and components", value: 21.4 },
-      { label: "Newspaper (study t1 and t2)", value: 21.4 },
-    ]}
-  />
+  <RankingChart locale="en" items={phases} />
   <div className="text-sm text-ink-soft">
     Source: project diary, 24 November - 17 December 2026
   </div>
