@@ -24,7 +24,7 @@ export default async function CvPage({ params }: PageProps<"/[lang]/cv">) {
   }
   const Cv = await loadCv(lang);
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-4 px-6 py-10">
+    <main className="mx-auto w-full max-w-read space-y-4 px-6 py-10">
       <Cv />
     </main>
   );

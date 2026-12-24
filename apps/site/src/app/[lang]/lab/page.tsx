@@ -1,4 +1,4 @@
-import { Balloon, Button, Caption, Panel, ScorePanels } from "@portfolio/ui";
+import { Balloon, Button, Caption, Panel, ScoreTable } from "@portfolio/ui";
 import { CalmToggle } from "@/components/calm-toggle";
 
 import { Metadata } from "next";
@@ -76,7 +76,7 @@ export default function Lab() {
       <section className="mt-8">
         <h2 className="font-display text-title">Voto</h2>
         <CalmToggle label="Basso stimolo" />
-        <ScorePanels
+        <ScoreTable
           sections={[
             { label: "Gameplay", points: 20, max: 25 },
             { label: "Narrativa", points: null, max: 15 },

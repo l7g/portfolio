@@ -1,25 +1,51 @@
 import { RankingChart } from "@portfolio/ui";
 
+export function Cover() {
+  return (
+    <>
+      <figure className="space-y-3">
+        <figcaption>
+          Working actively on projects is only half the job. How many days are
+          spent on each milestone of the project?
+        </figcaption>
+        <RankingChart
+          locale="en"
+          items={[
+            { label: "Comic (MDX, cover, scroll, chapters)", value: 35.7 },
+            { label: "Bases (workspace, cli, i18n)", value: 21.4 },
+            { label: "Design system and components", value: 21.4 },
+            { label: "Newspaper (study t1 and t2)", value: 21.4 },
+          ]}
+        />
+      </figure>
+    </>
+  );
+}
+
 export const meta = {
   section: "projects",
   date: "2026-12-18",
   title: "The balance between milestones and free time",
   subtitle: "Every milestone takes time, but how much?",
   summary:
-    "Here at Chillenzo, we assess the quality of our work not only on a work-time basis. We, therefore, value time off active job, so that our most involved collaborators can interiorize the concepts and adding their own heart and personality to the project itself.",
+    "Here at Data Ratio, we assess the quality of our work not only on a work-time basis. We, therefore, value time off active job, so that our most involved collaborators can interiorize the concepts and adding their own heart and personality to the project itself.",
 };
 
-Investigative journalism, here at Chillenzo, must be free of all kind of all obligations towards the editor. For this matter, a divulgation project inspired directly by investigative journalism as our own must let their writers take on freely on the topics they feel closer to them and commit following their own limits, knowledge and means. We are sure that, in this way, our free time will be dedicated to upskill and will ensure us a constant improvement.
+Investigative journalism, here at Data Ratio, must be free of all kind of all obligations towards the editor. For this matter, a divulgation project inspired directly by investigative journalism as our own must let their writers take on freely on the topics they feel closer to them and commit following their own limits, knowledge and means. We are sure that, in this way, our free time will be dedicated to upskill and will ensure us a constant improvement.
 
-By letting our [small team](about) to set themselves their own schedule and milestones, we can guarantee to our collaborators a free press.
+By letting our [small team](/en/about) to set themselves their own schedule and milestones, we can guarantee to our collaborators a free press.
 Through data rigor and openness, we ensure our public to fulfill all other journalism duties.
 
 As evidence of this, we commit to gather and share the time we dedicate to our projects.
 
-<figure className="space-y-3">
-  <figcaption className="font-bold">
-    Working actively on projects is only half the job. How many days are spent
-    on each milestone of the project?
+<figure className="space-y-3 py-6">
+  <figcaption>
+    <span className="block font-bold">
+      The comic took over a third of the work. Then we changed format.
+    </span>
+    <span className="block text-sm text-ink-soft">
+      Working days per phase, as a share of 14 days.
+    </span>
   </figcaption>
   <RankingChart
     locale="en"
@@ -30,4 +56,7 @@ As evidence of this, we commit to gather and share the time we dedicate to our p
       { label: "Newspaper (study t1 and t2)", value: 21.4 },
     ]}
   />
+  <div className="text-sm text-ink-soft">
+    Source: project diary, 24 November - 17 December 2026
+  </div>
 </figure>

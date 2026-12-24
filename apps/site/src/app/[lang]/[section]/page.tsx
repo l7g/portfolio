@@ -20,7 +20,7 @@ export default async function SectionPage({
   const list = await getSectionPieces(section, lang);
 
   return (
-    <main className="mx-auto max-w-310 space-y-8 px-6 py-10">
+    <main className="mx-auto max-w-grid space-y-8 px-6 py-10">
       <h1 className="font-display text-display font-black">
         {text.sections[section]}
       </h1>
