@@ -11,25 +11,25 @@ export function RankingChart({ items, locale }: Props) {
     unit: "percent",
     maximumFractionDigits: 1,
   });
+  const top = Math.max(...items.map((i) => i.value));
   return (
     <ol className="space-y-2">
       {items.map((item, index) => (
         // key = posizione, non nome: le righe restano ferme e la larghezza scorre.
         // con key={item.label} React sposta i <li> nel DOM e la transizione non parte.
-        <li
-          key={index}
-          className="grid grid-cols-[7rem_1fr_4rem] items-center gap-3"
-        >
-          <span className="text-sm font-bold">{item.label}</span>
-          <div aria-hidden="true" className="h-4 border-2 border-ink">
+        <li key={index} className="space-y-1">
+          <div className="flex justify-between gap-3">
+            <span>{item.label}</span>
+            <span className="font-bold tabular-nums">
+              {percent.format(item.value)}
+            </span>
+          </div>
+          <div aria-hidden="true" className="h-3 bg-line">
             <div
-              className="h-full bg-data-1 transition-[width] duration-500"
+              className={`h-full transition-[width] duration-500 ${item.value === top ? "bg-data-2" : "bg-data-1"}`}
               style={{ width: `${item.value}%` }}
             />
           </div>
-          <span className="text-right text-sm tabular-nums">
-            {percent.format(item.value)}
-          </span>
         </li>
       ))}
     </ol>

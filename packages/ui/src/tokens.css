@@ -17,14 +17,18 @@
   --text-sm--line-height: 1.4;
   --text-base: 1rem;
   --text-base--line-height: 1.55;
-  --text-lg: 1.25rem; /* highlighted text */
-  --text-lg--line-height: 1.4;
+  --text-lg: 1.125rem; /* highlighted text */
+  --text-lg--line-height: 1.7;
   --text-title: 2.5rem; /* chapter titles */
   --text-title--line-height: 1.05;
   --text-title--letter-spacing: -0.01em;
-  --text-display: 5.5rem; /* display titles */
-  --text-display--line-height: 0.9;
+  --text-display: 3.5rem; /* display titles */
+  --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.02em;
+
+  --container-*: initial;
+  --container-grid: 77.5rem; /* home, sections and about */
+  --container-read: 40rem;
 
   --radius-*: initial;
   --shadow-*: initial;

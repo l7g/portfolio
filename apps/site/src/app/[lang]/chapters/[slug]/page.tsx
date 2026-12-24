@@ -17,7 +17,7 @@ export default async function ChapterPage({
   }
   const Chapter = await loadChapter(slug, lang);
   return (
-    <main className="mx-auto max-w-5xl space-y-12 p-8">
+    <main className="mx-auto max-w-grid space-y-12 p-8">
       <Chapter />
     </main>
   );

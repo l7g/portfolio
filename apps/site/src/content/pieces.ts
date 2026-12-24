@@ -2,10 +2,13 @@ import "server-only";
 import { hasSection, SectionSlug } from "./sections";
 import { Locale } from "@/app/[lang]/dictionaries";
 import type { MDXContent } from "mdx/types";
+import { Section } from "@portfolio/ui";
 
-const files = import.meta.glob<{ default: MDXContent; meta: unknown }>(
-  "./pieces/*/*.mdx",
-);
+const files = import.meta.glob<{
+  default: MDXContent;
+  meta: unknown;
+  Cover?: MDXContent;
+}>("./pieces/*/*.mdx");
 
 const texts = import.meta.glob<{ default: string }>("./pieces/*/*.mdx", {
   query: "?raw",
@@ -21,6 +24,7 @@ export type PieceMeta = {
   summary: string;
   sources?: Link[];
   method?: Link[];
+  score?: Section[];
 };
 
 function checkMeta(meta: unknown, file: string): PieceMeta {
@@ -32,7 +36,7 @@ function checkMeta(meta: unknown, file: string): PieceMeta {
     if (typeof m[key] !== "string" || m[key] === "")
       throw new Error(`${file}: manca "${key}"`);
   }
-  for (const key of ["sources", "method"] as const) {
+  for (const key of ["sources", "method", "score"] as const) {
     if (m[key] !== undefined && !Array.isArray(m[key]))
       throw new Error(`${file}: "${key}" deve essere una lista`);
   }
@@ -44,12 +48,13 @@ export type Piece = {
   meta: PieceMeta;
   minutes: number;
   Body: MDXContent;
+  Cover?: MDXContent;
 };
 
 const slugOf = (path: string) => path.split("/")[2]!;
 
 export function readingMinutes(text: string) {
-  const words = text.trim().split(" ").length;
+  const words = text.trim().split(/\s+/).length;
   return Math.max(1, Math.round(words / 200));
 }
 
@@ -64,6 +69,7 @@ export async function getPieces(lang: Locale): Promise<Piece[]> {
         meta: checkMeta(file.meta, path),
         minutes: readingMinutes(raw.default),
         Body: file.default,
+        Cover: file.Cover,
       };
     }),
   );
