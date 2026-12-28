@@ -1,0 +1,24 @@
+import type { Entry } from "@/content/profile";
+
+type Props = { items: Entry[] };
+
+export function Timeline({ items }: Props) {
+  return (
+    <ol className="space-y-6">
+      {items.map((item) => (
+        <li key={item.title} className="grid gap-x-4 sm:grid-cols-[7rem_1fr]">
+          <p className="font-bold">{item.when}</p>
+          <div className="min-w-0 space-y-2">
+            <h3 className="font-bold">{item.title}</h3>
+            <p>{item.text}</p>
+            {item.link && (
+              <a href={item.link.href} className="font-bold underline">
+                {item.link.label}
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}

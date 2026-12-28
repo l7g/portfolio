@@ -2,9 +2,9 @@ import type { Profile } from "../profile";
 
 export const profile: Profile = {
   role: "Junior full stack developer and data analyst.",
-  status: "Cagliari | available to relocate | looking for first job",
+  status: "Cagliari | available to relocate | looking for my first job",
   summary:
-    "I develop websites and applications in React and Next.js, and I analyse data with Python- This website is thought and created bt me. In 2026, I analysed referendum results and delivered 15 charts to a client in Cagliari. I am looking for my first job as a full stack developer, in Cagliari or elsewhere.",
+    "I develop websites and applications in React and Next.js, and I analyse data with Python. I designed and built this website myself. In 2026, I analysed referendum results and delivered 15 charts to a client in Cagliari. I am looking for my first job as a full stack developer, in Cagliari or elsewhere.",
   jobs: [
     {
       when: "March 2026",
