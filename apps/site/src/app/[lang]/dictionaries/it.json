@@ -30,9 +30,8 @@
   },
   "about": {
     "write": "Scrivimi",
-    "jobs": "Esperienze",
-    "education": "Formazione",
-    "tools": "Strumenti"
+    "behind": "Chi c'è dietro",
+    "description": "TODO"
   },
   "site": {
     "name": "Data Ratio",
@@ -42,7 +41,7 @@
       "reviews": "Recensioni",
       "projects": "Progetti"
     },
-    "about": "Chi sono",
+    "about": "Informazioni",
     "navLabel": "Sezioni",
     "langLabel": "Lingua",
     "calm": "Basso stimolo",

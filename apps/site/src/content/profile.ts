@@ -1,5 +1,4 @@
 import "server-only";
-import type { StaticImageData } from "next/image";
 import type { Locale } from "@/app/[lang]/dictionaries";
 
 export type Entry = {
@@ -7,7 +6,6 @@ export type Entry = {
   title: string;
   text: string;
   link?: { label: string; href: string };
-  images?: { src: StaticImageData; alt: string }[];
 };
 
 export type Profile = {

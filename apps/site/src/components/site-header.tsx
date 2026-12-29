@@ -22,7 +22,10 @@ export function SiteHeader({ lang, text }: Props) {
         <Link href={`/${lang}`} className="font-display text-title font-black">
           {text.name}
         </Link>
-        <nav aria-label={text.navLabel} className="flex flex-wrap gap-2">
+        <nav
+          aria-label={text.navLabel}
+          className="flex flex-wrap gap-x-6 gap-y-2"
+        >
           {sectionSlugs.map((s) => (
             <NavLink key={s} href={`/${lang}/${s}`}>
               {text.sections[s]}

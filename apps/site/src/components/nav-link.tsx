@@ -14,7 +14,7 @@ export function NavLink({ href, children }: Props) {
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`border-3 px-3 py-2 font-bold ${active ? "border-ink bg-accent" : "border-transparent"}`}
+      className={`border-b-3 py-1 font-bold hover:border-ink ${active ? "border-ink" : "border-transparent"}`}
     >
       {children}
     </Link>
