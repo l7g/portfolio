@@ -28,6 +28,12 @@
   "cv": {
     "title": "CV in una pagina"
   },
+  "about": {
+    "write": "Scrivimi",
+    "jobs": "Esperienze",
+    "education": "Formazione",
+    "tools": "Strumenti"
+  },
   "site": {
     "name": "Data Ratio",
     "home": "Home",

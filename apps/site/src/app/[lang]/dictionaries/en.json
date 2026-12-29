@@ -28,6 +28,12 @@
   "cv": {
     "title": "QuickVitae"
   },
+  "about": {
+    "write": "Email me",
+    "jobs": "Experience",
+    "education": "Education",
+    "tools": "Tools"
+  },
   "site": {
     "name": "Data Ratio",
     "home": "Home",
