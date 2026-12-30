@@ -47,7 +47,7 @@
     "calm": "Low stimulus",
     "read": "Read the article",
     "skip": "Skip to content",
-    "placeholder": "Sample content: titles and text are placeholders.",
+    "empty": "The first piece is coming soon.",
     "latest": "Latest pieces",
     "footer": "A project by Laurent Gagné",
     "minutes": "min",

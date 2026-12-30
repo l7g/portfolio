@@ -25,6 +25,7 @@ export type PieceMeta = {
   sources?: Link[];
   method?: Link[];
   score?: Section[];
+  draft?: boolean;
 };
 
 function checkMeta(meta: unknown, file: string): PieceMeta {
@@ -51,6 +52,7 @@ export type Piece = {
   Cover?: MDXContent;
 };
 
+const showDrafts = process.env.NODE_ENV === "development";
 const slugOf = (path: string) => path.split("/")[2]!;
 
 export function readingMinutes(text: string) {
@@ -73,7 +75,9 @@ export async function getPieces(lang: Locale): Promise<Piece[]> {
       };
     }),
   );
-  return pieces.sort((a, b) => b.meta.date.localeCompare(a.meta.date));
+  return pieces
+    .filter((p) => showDrafts || !p.meta.draft)
+    .sort((a, b) => b.meta.date.localeCompare(a.meta.date));
 }
 
 // I pezzi di una sezione, in ordine cronologico discendente.

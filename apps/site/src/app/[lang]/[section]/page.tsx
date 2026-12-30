@@ -24,13 +24,15 @@ export default async function SectionPage({
       <h1 className="font-display text-display font-black">
         {text.sections[section]}
       </h1>
-      <p className="text-sm text-ink-soft">{text.placeholder}</p>
+      {list.length === 0 && (
+        <p className="text-sm text-ink-soft">{text.empty}</p>
+      )}
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p) => (
           <li key={p.slug}>
             <Link
               href={`/${lang}/${section}/${p.slug}`}
-              className="block border-3 border-ink bg-surface p-5"
+              className="block h-full border-3 border-ink bg-surface p-5"
             >
               <h2 className="font-display text-lg font-bold">{p.meta.title}</h2>
               <p className="text-ink-soft">{p.meta.subtitle}</p>
