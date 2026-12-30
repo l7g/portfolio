@@ -26,7 +26,7 @@
     "continue": "Continue"
   },
   "cv": {
-    "title": "QuickVitae"
+    "title": "CV"
   },
   "about": {
     "write": "Email me",
@@ -61,7 +61,7 @@
     "twitchTitle": "Where investigations take shape",
     "twitchText": "Witness to our work and interact with us while we write our next piece.",
     "twitchCta": "Follow the channel",
-    "twitchUrl": "https://www.twitch.tv/...",
+    "twitchUrl": "https://www.twitch.tv/dataratio",
     "outOf": "out of 100",
     "scoreTitle": "Where the score comes from",
     "scoreNote": "N/A = not applicable to this game. These sections don't count towards the total."

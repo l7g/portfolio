@@ -14,10 +14,6 @@ const chapters = {
     it: () => import("./chapters/it/numero-in-corso.mdx"),
     en: () => import("./chapters/en/numero-in-corso.mdx"),
   },
-  prova: {
-    it: () => import("./chapters/it/prova.mdx"),
-    en: () => import("./chapters/en/prova.mdx"),
-  },
 };
 
 export type ChapterSlug = keyof typeof chapters;
