@@ -35,7 +35,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const latest = others.filter((r) => r.slug !== review?.slug);
 
   return (
-    <main className="mx-auto max-w-grid space-y-14 px-6 py-10">
+    <main className="mx-auto max-w-grid space-y-14 px-6 py-10 print:max-w-none">
       <p className="text-sm text-ink-soft">{text.placeholder}</p>
 
       {first && (

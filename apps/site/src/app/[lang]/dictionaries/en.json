@@ -28,6 +28,11 @@
   "cv": {
     "title": "QuickVitae"
   },
+  "about": {
+    "write": "Email me",
+    "behind": "Who is behind it",
+    "description": "Data Ratio is an independent project: fact-based investigations and reviews, with open analyses that anyone can replicate."
+  },
   "site": {
     "name": "Data Ratio",
     "home": "Home",
@@ -36,7 +41,7 @@
       "reviews": "Reviews",
       "projects": "Projects"
     },
-    "about": "About me",
+    "about": "About",
     "navLabel": "Sections",
     "langLabel": "Language",
     "calm": "Low stimulus",

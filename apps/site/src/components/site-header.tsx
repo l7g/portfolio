@@ -11,7 +11,7 @@ type Props = {
 
 export function SiteHeader({ lang, text }: Props) {
   return (
-    <header className="border-b-3 border-ink bg-surface">
+    <header className="border-b-3 border-ink bg-surface print:hidden">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:block focus:bg-accent focus:p-3 focus:font-bold"
@@ -22,7 +22,10 @@ export function SiteHeader({ lang, text }: Props) {
         <Link href={`/${lang}`} className="font-display text-title font-black">
           {text.name}
         </Link>
-        <nav aria-label={text.navLabel} className="flex flex-wrap gap-2">
+        <nav
+          aria-label={text.navLabel}
+          className="flex flex-wrap gap-x-6 gap-y-2"
+        >
           {sectionSlugs.map((s) => (
             <NavLink key={s} href={`/${lang}/${s}`}>
               {text.sections[s]}

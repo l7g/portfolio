@@ -5,3 +5,17 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
 }
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html {
+    font-size: 13px;
+  }
+  body {
+    background: white;
+  }
+}
