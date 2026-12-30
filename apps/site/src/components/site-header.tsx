@@ -11,7 +11,7 @@ type Props = {
 
 export function SiteHeader({ lang, text }: Props) {
   return (
-    <header className="border-b-3 border-ink bg-surface">
+    <header className="border-b-3 border-ink bg-surface print:hidden">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:block focus:bg-accent focus:p-3 focus:font-bold"
