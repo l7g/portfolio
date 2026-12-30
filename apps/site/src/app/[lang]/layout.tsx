@@ -4,6 +4,10 @@ import { Big_Shoulders, Atkinson_Hyperlegible } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import type { Metadata } from "next";
+import { siteUrl } from "@/content/site";
+
+export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
 
 export async function generateStaticParams() {
   return Locales.map((lang) => ({ lang }));

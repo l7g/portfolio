@@ -3,8 +3,24 @@ import { hasLocale, loadDictionary } from "../dictionaries";
 import { notFound } from "next/navigation";
 import { getSectionPieces } from "@/content/pieces";
 import Link from "next/link";
+import { Metadata } from "next";
 
 export const instant = false;
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/[section]">): Promise<Metadata> {
+  const { lang, section } = await params;
+  if (!hasLocale(lang) || !hasSection(section)) {
+    notFound();
+  }
+  const dict = await loadDictionary(lang);
+  return {
+    title: `${dict.site.sections[section]} - ${dict.site.name}`,
+    description: dict.about.description,
+    alternates: { languages: { en: `/en/${section}`, it: `/it/${section}` } },
+  };
+}
 
 export async function generateStaticParams() {
   return sectionSlugs.map((section) => ({ section }));

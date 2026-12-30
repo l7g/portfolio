@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale, loadDictionary } from "../dictionaries";
 import { notFound } from "next/navigation";
 import { loadCv } from "@/content/cv";
+import { loadProfile } from "@/content/profile";
 
 export async function generateMetadata({
   params,
@@ -10,9 +11,11 @@ export async function generateMetadata({
   if (!hasLocale(lang)) {
     notFound();
   }
+  const profile = await loadProfile(lang);
   const dict = await loadDictionary(lang);
   return {
     title: `${dict.cv.title} - Laurent Gagné`,
+    description: profile.summary,
     alternates: { languages: { en: "/en/cv", it: "/it/cv" } },
   };
 }
