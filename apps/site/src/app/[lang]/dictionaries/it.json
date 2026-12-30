@@ -1,7 +1,9 @@
 {
   "metadata": {
     "title": "Data Ratio",
-    "description": "Data Ratio è un progetto indipendente: inchieste e recensioni basate sui fatti, con analisi aperte che chiunque può rifare.",
+    "description": "Data Ratio è un progetto indipendente: inchieste e recensioni basate sui fatti, con analisi aperte che chiunque può rifare."
+  },
+  "cover": {
     "firstName": "Laurent",
     "lastName": "Gagné",
     "jobPosition": "Sviluppatore Full Stack",
