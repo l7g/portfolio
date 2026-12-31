@@ -7,7 +7,7 @@ export const profile: Profile = {
     "Sviluppo siti e applicazioni con React e Next.js, e analizzo dati con Python. Questo sito l'ho progettato e scritto io. Per il referendum del 2026 ho consegnato 15 grafici a un cliente di Cagliari. Cerco il mio primo lavoro come full stack junior, a Cagliari o altrove.",
   jobs: [
     {
-      when: "2026",
+      when: "Mar 2026",
       title: "Analisi dati per Spazio Mesu, Cagliari",
       text: "Ho trovato e ripulito i dati del referendum 2026 a Cagliari. Ho consegnato 15 grafici, tra cui una mappa del voto edificio per edificio, per la pagina Instagram del cliente.",
       link: {

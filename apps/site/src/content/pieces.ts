@@ -25,11 +25,27 @@ export type PieceMeta = {
   sources?: Link[];
   method?: Link[];
   score?: Section[];
+  draft?: boolean;
 };
 
 function checkMeta(meta: unknown, file: string): PieceMeta {
   const m = meta as Partial<Record<keyof PieceMeta, unknown>> | undefined;
   if (!m) throw new Error(`${file}: manca "export const meta"`);
+  const allowed = [
+    "section",
+    "date",
+    "title",
+    "subtitle",
+    "summary",
+    "sources",
+    "method",
+    "score",
+    "draft",
+  ];
+  for (const key of Object.keys(m)) {
+    if (!allowed.includes(key))
+      throw new Error(`${file}: campo sconosciuto "${key}"`);
+  }
   if (typeof m.section !== "string" || !hasSection(m.section))
     throw new Error(`${file}: "section" non è una sezione valida`);
   for (const key of ["date", "title", "subtitle", "summary"] as const) {
@@ -51,6 +67,7 @@ export type Piece = {
   Cover?: MDXContent;
 };
 
+const showDrafts = process.env.NODE_ENV === "development";
 const slugOf = (path: string) => path.split("/")[2]!;
 
 export function readingMinutes(text: string) {
@@ -73,7 +90,9 @@ export async function getPieces(lang: Locale): Promise<Piece[]> {
       };
     }),
   );
-  return pieces.sort((a, b) => b.meta.date.localeCompare(a.meta.date));
+  return pieces
+    .filter((p) => showDrafts || !p.meta.draft)
+    .sort((a, b) => b.meta.date.localeCompare(a.meta.date));
 }
 
 // I pezzi di una sezione, in ordine cronologico discendente.

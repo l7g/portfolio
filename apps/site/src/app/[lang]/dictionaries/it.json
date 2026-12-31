@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Laurent Gagné - Sviluppatore Full Stack",
-    "description": "Sviluppatore full stack: mi piacciono i dati e le interfacce (e i giochi)."
+    "title": "Data Ratio",
+    "description": "Data Ratio è un progetto indipendente: inchieste e recensioni basate sui fatti, con analisi aperte che chiunque può rifare."
   },
   "cover": {
     "firstName": "Laurent",
@@ -47,7 +47,7 @@
     "calm": "Basso stimolo",
     "read": "Leggi l'articolo",
     "skip": "Vai al contenuto",
-    "placeholder": "Contenuti di esempio: titoli e testi sono segnaposto.",
+    "empty": "Il primo pezzo arriva presto.",
     "latest": "Ultimi pezzi",
     "footer": "Un progetto di Laurent Gagné",
     "minutes": "min",
@@ -61,7 +61,7 @@
     "twitchTitle": "Le inchieste nascono in live",
     "twitchText": "Guardaci con i tuoi occhi e interagisci con noi mentre lavoriamo ai prossimi pezzi.",
     "twitchCta": "Segui il canale",
-    "twitchUrl": "https://www.twitch.tv/...",
+    "twitchUrl": "https://www.twitch.tv/dataratio",
     "outOf": "su 100",
     "scoreTitle": "Da dove viene il voto?",
     "scoreNote": "N/A = non applicabile a questo gioco. Queste sezioni non contano nel totale."

@@ -36,8 +36,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <main className="mx-auto max-w-grid space-y-14 px-6 py-10 print:max-w-none">
-      <p className="text-sm text-ink-soft">{text.placeholder}</p>
-
       {first && (
         <article className="flex flex-wrap border-3 border-ink bg-surface">
           {first.Cover && (
@@ -81,37 +79,39 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </article>
       )}
 
-      <section className="space-y-5">
-        <h2 className="border-b-3 border-ink font-display text-title font-black">
-          {text.latest}
-        </h2>
-        <ul className="grid gap-6 sm:grid-cols-2">
-          {latest.map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={`/${lang}/${p.meta.section}/${p.slug}`}
-                className="flex h-full flex-col gap-2 border-3 border-ink bg-surface p-5"
-              >
-                <span className="bg-ink px-2 font-bold text-surface self-start">
-                  {text.sections[p.meta.section]}
-                </span>
-                <h3 className="font-display text-title font-bold">
-                  {p.meta.title}
-                </h3>
-                <p className="text-ink-soft">{p.meta.subtitle}</p>
-                <p className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-soft mt-auto">
-                  <time dateTime={p.meta.date}>
-                    {formatDate(p.meta.date, lang)}
-                  </time>
-                  <span>
-                    {p.minutes} {text.minutes}
+      {latest.length > 0 && (
+        <section className="space-y-5">
+          <h2 className="border-b-3 border-ink font-display text-title font-black">
+            {text.latest}
+          </h2>
+          <ul className="grid gap-6 sm:grid-cols-2">
+            {latest.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/${lang}/${p.meta.section}/${p.slug}`}
+                  className="flex h-full flex-col gap-2 border-3 border-ink bg-surface p-5"
+                >
+                  <span className="bg-ink px-2 font-bold text-surface self-start">
+                    {text.sections[p.meta.section]}
                   </span>
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+                  <h3 className="font-display text-title font-bold">
+                    {p.meta.title}
+                  </h3>
+                  <p className="text-ink-soft">{p.meta.subtitle}</p>
+                  <p className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-soft mt-auto">
+                    <time dateTime={p.meta.date}>
+                      {formatDate(p.meta.date, lang)}
+                    </time>
+                    <span>
+                      {p.minutes} {text.minutes}
+                    </span>
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="flex flex-wrap gap-6">
         {review && (

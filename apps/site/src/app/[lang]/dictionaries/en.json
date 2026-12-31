@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Laurent Gagné - Full Stack Developer",
-    "description": "Full Stack Developer: I like data and interfaces (and games)."
+    "title": "Data Ratio",
+    "description": "Data Ratio is an independent project: fact-based investigations and reviews, with open analyses that anyone can replicate."
   },
   "cover": {
     "firstName": "Laurent",
@@ -26,7 +26,7 @@
     "continue": "Continue"
   },
   "cv": {
-    "title": "QuickVitae"
+    "title": "CV"
   },
   "about": {
     "write": "Email me",
@@ -47,7 +47,7 @@
     "calm": "Low stimulus",
     "read": "Read the article",
     "skip": "Skip to content",
-    "placeholder": "Sample content: titles and text are placeholders.",
+    "empty": "The first piece is coming soon.",
     "latest": "Latest pieces",
     "footer": "A project by Laurent Gagné",
     "minutes": "min",
@@ -61,7 +61,7 @@
     "twitchTitle": "Where investigations take shape",
     "twitchText": "Witness to our work and interact with us while we write our next piece.",
     "twitchCta": "Follow the channel",
-    "twitchUrl": "https://www.twitch.tv/...",
+    "twitchUrl": "https://www.twitch.tv/dataratio",
     "outOf": "out of 100",
     "scoreTitle": "Where the score comes from",
     "scoreNote": "N/A = not applicable to this game. These sections don't count towards the total."
