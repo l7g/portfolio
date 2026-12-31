@@ -3,28 +3,6 @@
     "title": "Data Ratio",
     "description": "Data Ratio è un progetto indipendente: inchieste e recensioni basate sui fatti, con analisi aperte che chiunque può rifare."
   },
-  "cover": {
-    "firstName": "Laurent",
-    "lastName": "Gagné",
-    "jobPosition": "Sviluppatore Full Stack",
-    "edition": "Edizione italiana",
-    "reviewTitle": "In questo numero, la recensione di",
-    "earlyAccess": "Accesso anticipato",
-    "aboutMeTitle": "La verità sul protagonista",
-    "location": "Cagliari, Italia",
-    "comingSoon": "Presto disponibile",
-    "firstIssue": "Primo numero",
-    "issueMonth": "Dic 2026",
-    "firstClient": "Il primo cliente!",
-    "price": "Gratis!",
-    "cvLink": "Il CV in una pagina",
-    "editionLabel": "Edizione",
-    "calm": "Basso stimolo",
-    "chapterLabel": "Capitolo 1",
-    "chapterTitle": "Le origini",
-    "chapterText": "Prima di questo sito ci sono due bootcamp, uno stage e tanti progetti lasciati a metà. Questa è la storia di come ho smesso di lasciarli a metà.",
-    "continue": "Continua"
-  },
   "cv": {
     "title": "CV in una pagina"
   },
