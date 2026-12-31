@@ -31,6 +31,21 @@ export type PieceMeta = {
 function checkMeta(meta: unknown, file: string): PieceMeta {
   const m = meta as Partial<Record<keyof PieceMeta, unknown>> | undefined;
   if (!m) throw new Error(`${file}: manca "export const meta"`);
+  const allowed = [
+    "section",
+    "date",
+    "title",
+    "subtitle",
+    "summary",
+    "sources",
+    "method",
+    "score",
+    "draft",
+  ];
+  for (const key of Object.keys(m)) {
+    if (!allowed.includes(key))
+      throw new Error(`${file}: campo sconosciuto "${key}"`);
+  }
   if (typeof m.section !== "string" || !hasSection(m.section))
     throw new Error(`${file}: "section" non è una sezione valida`);
   for (const key of ["date", "title", "subtitle", "summary"] as const) {

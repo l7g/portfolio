@@ -1,19 +1,16 @@
 import { RankingChart } from "@portfolio/ui";
 export const phases = [
-  { label: "Fumetto (MDX, copertina, scroll, capitoli)", value: 35.7 },
-  { label: "Basi (workspace, cli, i18n)", value: 21.4 },
-  { label: "Design system e componenti", value: 21.4 },
-  { label: "Testata (studio t1 e t2)", value: 21.4 },
+  { label: "Fumetto", value: 27.8 },
+  { label: "Testata", value: 27.8 },
+  { label: "Basi del sito", value: 16.7 },
+  { label: "Design system e componenti", value: 16.7 },
+  { label: "Contenuti e lancio", value: 11.1 },
 ];
-
 export function Cover() {
   return (
     <>
       <figure className="space-y-3">
-        <figcaption>
-          Il tempo dedicato ai progetti è solo metà del lavoro. Quanti giorni
-          sono stati dedicati a ogni fase del progetto?
-        </figcaption>
+        <figcaption>Come ho diviso 18 giorni di lavoro</figcaption>
         <RankingChart locale="it" items={phases} />
       </figure>
     </>
@@ -22,32 +19,32 @@ export function Cover() {
 
 export const meta = {
   section: "projects",
-  date: "2026-12-18",
-  title: "L'equilibrio tra il tempo libero e le milestones",
-  subtitle: "Ogni milestone richiede impegno e tempo, ma quanto?",
+  date: "2026-12-31",
+  title: "Volevo un portfolio, e ho fatto una testata.",
+  subtitle: "Dove sono finiti i 18 giorni di lavoro?",
   summary:
-    "In Data Ratio, valutiamo la qualità del lavoro non solo sul tempo speso sul lavoro. Infatti, riteniamo essenziale il tempo libero, per permettere a coloro che credono davvero nel progetto di interiorizzare il concetto e poter aggiungere la loro unicità e personalità al progetto.",
+    "Data Ratio è nato come un portfolio a fumetti. Qui racconto perché ho cambiato strada e quanto tempo ci ho messo.",
 };
 
-Il giornalismo d'inchiesta, secondo Data Ratio, deve essere libero in tutti i suoi fronti. In questo aspetto, un sito di divulgazione che si basa sul giornalismo d'inchiesta come il nostro deve permettere ai suoi collaboratori di intraprendere le indagini che ritengono più affini a loro e dedicare le forze e competenze a loro disposizione. Siamo certi che in questo il nostro tempo libero verrà utilizzato per ampliare le nostre competenze. Il miglioramento continuo della qualità del progetto è una conseguenza di questa filosofia.
+All'inizio volevo fare un semplice portfolio in stile fumetto, perché i fumetti mi piacciono. Ci ho lavorato cinque giorni, tra copertina, capitoli e vignette.
 
-Permettere al nostro [piccolo team](/it/about) di potersi dedicare liberamente alla sfera di progetti offerti ci assicura un giornalismo d'inchiesta indipendente.
-La rigorosità e la trasparenza dei nostri metodi ci permette invece di assolvere gli altri compiti essenziali del giornalismo.
+Mentre lo facevo mi sono accorto che volevo qualcosa di più personale di una vetrina. Mi piace programmare, ma mi piace anche scrivere, lavorare con i dati e giocare ai videogiochi. In una testata ci sta tutto, quindi ho cambiato.
 
-A dimostrazione di ciò, ci teniamo a raccogliere e condividere i dati del tempo dedicato ai nostri progetti.
+Dal 24 novembre al 31 dicembre ho lavorato al sito per 18 giorni. Cinque sono andati al fumetto e altri cinque alla testata che ha preso il suo posto.
+
+I giorni del fumetto sono stati fondamentali. Mi hanno aiutato a dare forma all'idea che avevo in mente e a capire come cambiarla senza perdere l'anima del progetto, che poi sono io.
 
 <figure className="space-y-3 py-6">
   <figcaption>
     <span className="block font-bold">
-      Il fumetto ha preso più di un terzo del lavoro. Poi abbiamo cambiato
-      formato.
+      Il fumetto e la testata hanno preso cinque giorni a testa.
     </span>
     <span className="block text-sm text-ink-soft">
-      Giorni di lavoro per fase, in percentuale su 14 giorni.
+      Giorni di lavoro per fase, in percentuale su 18 giorni.
     </span>
   </figcaption>
   <RankingChart locale="it" items={phases} />
   <div className="text-sm text-ink-soft">
-    Fonte: diario del progetto, 24 novembre - 17 dicembre 2026
+    Fonte: diario del progetto, 24 novembre - 31 dicembre 2026
   </div>
 </figure>

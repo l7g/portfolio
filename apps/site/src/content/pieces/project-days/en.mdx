@@ -1,20 +1,18 @@
 import { RankingChart } from "@portfolio/ui";
 
 export const phases = [
-  { label: "Comic (MDX, cover, scroll, chapters)", value: 35.7 },
-  { label: "Bases (workspace, cli, i18n)", value: 21.4 },
-  { label: "Design system and components", value: 21.4 },
-  { label: "Newspaper (study t1 and t2)", value: 21.4 },
+  { label: "Comic", value: 27.8 },
+  { label: "Publication", value: 27.8 },
+  { label: "Site foundations", value: 16.7 },
+  { label: "Design system and components", value: 16.7 },
+  { label: "Content and launch", value: 11.1 },
 ];
 
 export function Cover() {
   return (
     <>
       <figure className="space-y-3">
-        <figcaption>
-          Working actively on projects is only half the job. How many days are
-          spent on each milestone of the project?
-        </figcaption>
+        <figcaption>How I split 18 days of work</figcaption>
         <RankingChart locale="en" items={phases} />
       </figure>
     </>
@@ -23,31 +21,32 @@ export function Cover() {
 
 export const meta = {
   section: "projects",
-  date: "2026-12-18",
-  title: "The balance between milestones and free time",
-  subtitle: "Every milestone takes time, but how much?",
+  date: "2026-12-31",
+  title: "I wanted a portfolio, and I made a publication.",
+  subtitle: "Where did the 18 days of work go?",
   summary:
-    "Here at Data Ratio, we assess the quality of our work not only on a work-time basis. We, therefore, value time off active job, so that our most involved collaborators can interiorize the concepts and adding their own heart and personality to the project itself.",
+    "Data Ratio started as a comic-style portfolio. Here I explain why I changed direction and how long it took me.",
 };
 
-Investigative journalism, here at Data Ratio, must be free of all kind of all obligations towards the editor. For this matter, a divulgation project inspired directly by investigative journalism as our own must let their writers take on freely on the topics they feel closer to them and commit following their own limits, knowledge and means. We are sure that, in this way, our free time will be dedicated to upskill and will ensure us a constant improvement.
+At first I wanted to make a simple comic-style portfolio, because I like comics. I worked on it for five days, between the cover, the chapters and the panels.
 
-By letting our [small team](/en/about) to set themselves their own schedule and milestones, we can guarantee to our collaborators a free press.
-Through data rigor and openness, we ensure our public to fulfill all other journalism duties.
+While I was making it, I realised I wanted something more personal than a showcase. I like coding, but I also like writing, working with data and playing video games. A publication has room for all of it, so I changed.
 
-As evidence of this, we commit to gather and share the time we dedicate to our projects.
+Between 24 November and 31 December I worked on the site for 18 days. Five went into the comic, and another five into the publication that took its place.
+
+The days spent on the comic were essential. They helped me shape the idea I had in mind and work out how to change it without losing the soul of the project, which in the end is me.
 
 <figure className="space-y-3 py-6">
   <figcaption>
     <span className="block font-bold">
-      The comic took over a third of the work. Then we changed format.
+      The comic and the publication took five days each.
     </span>
     <span className="block text-sm text-ink-soft">
-      Working days per phase, as a share of 14 days.
+      Working days per phase, as a share of 18 days.
     </span>
   </figcaption>
   <RankingChart locale="en" items={phases} />
   <div className="text-sm text-ink-soft">
-    Source: project diary, 24 November - 17 December 2026
+    Source: project diary, 24 November - 31 December 2026
   </div>
 </figure>
