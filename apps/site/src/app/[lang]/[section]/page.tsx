@@ -17,7 +17,6 @@ export async function generateMetadata({
   const dict = await loadDictionary(lang);
   return {
     title: `${dict.site.sections[section]} - ${dict.site.name}`,
-    description: dict.about.description,
     alternates: { languages: { en: `/en/${section}`, it: `/it/${section}` } },
   };
 }
