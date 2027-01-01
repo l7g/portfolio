@@ -3,6 +3,7 @@ import { CalmToggle } from "./calm-toggle";
 import Link from "next/link";
 import { sectionSlugs } from "@/content/sections";
 import { NavLink } from "./nav-link";
+import { Logo } from "./logo";
 
 type Props = {
   lang: Locale;
@@ -19,8 +20,8 @@ export function SiteHeader({ lang, text }: Props) {
         {text.skip}
       </a>
       <div className="mx-auto flex max-w-grid flex-wrap items-center justify-between gap-4 px-6 py-5">
-        <Link href={`/${lang}`} className="font-display text-title font-black">
-          {text.name}
+        <Link href={`/${lang}`}>
+          <Logo />
         </Link>
         <nav
           aria-label={text.navLabel}
